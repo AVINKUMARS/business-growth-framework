@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { requestOtp } from "../api";
-import { Loader2, MessageCircle } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import logo from "../assets/logo.png"

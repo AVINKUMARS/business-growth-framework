@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { verifyOtp } from "../api";
-import { ShieldCheck, KeyRound, Loader2 } from "lucide-react";
+import { KeyRound, Loader2 } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import logo from "../assets/logo.png"
