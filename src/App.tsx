@@ -1,12 +1,11 @@
 import { useState } from "react";
-import Poster from "./components/Poster";
-import PhoneInput from "./components/PhoneInput";
+import Welcome from "./components/Welcome";
 import OtpVerify from "./components/OtpVerify";
 import Topics from "./components/Topics";
 import { updateUserDetails } from "./api";
 
 function App() {
-  const [step, setStep] = useState<"poster" | "phone" | "otp" | "topics">("poster");
+  const [step, setStep] = useState<"welcome" | "otp" | "topics">("welcome");
   const [phone, setPhone] = useState("");
   const [sessionToken, setSessionToken] = useState("");
   const [name, setName] = useState("");
@@ -14,11 +13,9 @@ function App() {
   const [turnover, setTurnover] = useState("");
 
   switch (step) {
-    case "poster":
-      return <Poster onContinue={() => setStep("phone")} />;
-    case "phone":
+    case "welcome":
       return (
-        <PhoneInput
+        <Welcome
           phone={phone}
           setPhone={setPhone}
           name={name}
@@ -42,6 +39,25 @@ function App() {
               business_name: businessName,
               turnover,
             });
+
+            // Send user details to the telegram API
+            try {
+              const telegramUrl = import.meta.env.VITE_TELEGRAM_WEBHOOK_URL;
+              if (telegramUrl) {
+                await fetch(telegramUrl, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    name,
+                    business_name: businessName,
+                    turnover,
+                    phone_number: phone,
+                  }),
+                });
+              }
+            } catch (error) {
+              console.error("Failed to send details to Telegram:", error);
+            }
             setStep("topics");
           }}
         />

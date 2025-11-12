@@ -21,7 +21,7 @@ export default function OtpVerify({ phone, onVerified }: OtpVerifyProps) {
     try {
       const res = await verifyOtp(phone, otp);
       if (res.ok && res.session_token) {
-        setMsg("Verified ✅ Saving details...");
+        setMsg("");
         onVerified(res.session_token);
       } else {
         setMsg(res.error || "Invalid OTP");

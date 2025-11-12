@@ -93,7 +93,9 @@ export default function Topics({ token }: TopicsProps) {
         <div className="mt-6">
           {/* ✅ Removed unsupported asChild prop */}
           <Button className="bg-green-600 hover:bg-green-700 text-white">
-            <a href={import.meta.env.VITE_MEMBER_URL}>Become a Member</a>
+            <a href={import.meta.env.VITE_MEMBER_URL}>Become a Member to acess more 
+            Frameworks 
+            </a>
           </Button>
         </div>
       </div>
@@ -103,9 +105,12 @@ export default function Topics({ token }: TopicsProps) {
   // 📋 Topic list view
   return (
     <div className="max-w-3xl mx-auto mt-10 p-6">
-      <h2 className="text-2xl font-bold mb-6 text-center">
-        Choose Your Free Topic
-      </h2>
+      <div className="mb-6">
+        <h2 className="text-2xl font-bold text-center">
+          Choose Your Free Business Framework
+        </h2>
+        <p className="text-right text-green-600 font-bold">Credits: 1 Left</p>
+      </div>
 
       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {topics.map((t) => (
