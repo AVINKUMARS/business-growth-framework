@@ -31,6 +31,30 @@ export async function requestOtp(phone_number: string): Promise<ApiResponse> {
   return res.json();
 }
 
+export interface UpdateUserDetailsPayload {
+  name: string;
+  business_name: string;
+  turnover: string;
+}
+
+/**
+ * Update user details after OTP verification
+ */
+export async function updateUserDetails(
+  session_token: string,
+  payload: UpdateUserDetailsPayload
+): Promise<ApiResponse> {
+  const res = await fetch(`${BASE}/update-user-details`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${session_token}`,
+    },
+    body: JSON.stringify(payload),
+  });
+  return res.json();
+}
+
 /**
  * Verify OTP and get session_token
  */

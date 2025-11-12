@@ -202,6 +202,38 @@ async function handleVerifyOtp(origin: string | null, body: any) {
   );
 }
 
+async function handleUpdateUserDetails(origin: string | null, req: Request, body: any) {
+  const token = getAuthToken(req);
+  if (!token) return jsonResponse(401, { ok: false, error: "Missing token" }, origin);
+
+  const phone = await getPhoneByToken(token);
+  if (!phone) return jsonResponse(401, { ok: false, error: "Invalid session" }, origin);
+
+  const { name, business_name, turnover } = body;
+  if (!name || !business_name || !turnover) {
+    return jsonResponse(
+      422,
+      { ok: false, error: "name, business_name, and turnover are required" },
+      origin
+    );
+  }
+
+  const { error } = await admin
+    .from("otp_codes")
+    .update({
+      name,
+      business_name,
+      turnover,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("phone_number", phone);
+
+  if (error) throw error;
+
+  return jsonResponse(200, { ok: true, message: "User details updated" }, origin);
+}
+
+
 function getAuthToken(req: Request): string | null {
   const hdr = req.headers.get("Authorization") || "";
   const m = hdr.match(/^Bearer\s+(.+)$/i);
@@ -348,6 +380,10 @@ serve(async (req: Request) => {
     if (req.method === "POST" && path.endsWith("/select-topic")) {
       const body = await req.json().catch(() => ({}));
       return await handleSelectTopic(origin, req, body);
+    }
+    if (req.method === "POST" && path.endsWith("/update-user-details")) {
+      const body = await req.json().catch(() => ({}));
+      return await handleUpdateUserDetails(origin, req, body);
     }
 
     return jsonResponse(404, { ok: false, error: "Invalid endpoint" }, origin);

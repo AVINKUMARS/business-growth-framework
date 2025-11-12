@@ -3,6 +3,7 @@ import { verifyOtp } from "../api";
 import { ShieldCheck, KeyRound, Loader2 } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
+import logo from "../assets/logo.png"
 
 interface OtpVerifyProps {
   phone: string;
@@ -20,7 +21,7 @@ export default function OtpVerify({ phone, onVerified }: OtpVerifyProps) {
     try {
       const res = await verifyOtp(phone, otp);
       if (res.ok && res.session_token) {
-        setMsg("Verified ✅");
+        setMsg("Verified ✅ Saving details...");
         onVerified(res.session_token);
       } else {
         setMsg(res.error || "Invalid OTP");
@@ -35,7 +36,7 @@ export default function OtpVerify({ phone, onVerified }: OtpVerifyProps) {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 px-6">
       <div className="max-w-md w-full bg-white shadow-lg rounded-2xl p-8 text-center">
-        <ShieldCheck className="mx-auto text-blue-600 mb-4" size={48} />
+        <img src={logo} alt="Logo" className="mx-auto mb-4 w-24 h-24" />
         <h2 className="text-xl font-semibold mb-4">Enter OTP sent to WhatsApp</h2>
 
         <Input

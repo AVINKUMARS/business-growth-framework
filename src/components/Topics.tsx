@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getTopics, selectTopic } from "../api";
 import { FileText, Loader2, Download } from "lucide-react";
 import { Button } from "../components/ui/button";
+import logo from "../assets/logo.png"
 
 interface Topic {
   id: number;
@@ -75,6 +76,7 @@ export default function Topics({ token }: TopicsProps) {
   if (selected) {
     return (
       <div className="text-center mt-20">
+        <img src={logo} alt="Logo" className="mx-auto mb-4 w-24 h-24" />
         <h2 className="text-2xl mb-4">You already selected:</h2>
         <p className="font-semibold mb-2">{selected.name}</p>
 
